@@ -92,7 +92,7 @@ def parse_args() -> Any:
 
 def download_log_worker(temp_dir: str, id: int, name: str) -> None:
     url = f"https://ossci-raw-job-status.s3.amazonaws.com/log/{id}"
-    data = requests.get(url).text
+    data = requests.get(url, timeout=30).text
     with open(f"{temp_dir}/{name.replace('/', '_')} {id}.txt", "x") as f:
         f.write(data)
 
@@ -111,14 +111,14 @@ def close_issue(num: int) -> None:
         f"https://api.github.com/repos/pytorch/pytorch/issues/{num}/comments",
         data=json.dumps({"body": CLOSING_COMMENT}),
         headers=headers,
-    )
+, timeout=30)
     if response.status_code != 201:
         raise RuntimeError(f"Failed to comment on issue {num}: {response.text}")
     response = requests.patch(
         f"https://api.github.com/repos/pytorch/pytorch/issues/{num}",
         data=json.dumps({"state": "closed"}),
         headers=headers,
-    )
+, timeout=30)
     if response.status_code != 200:
         raise RuntimeError(f"Failed to close issue {num}: {response.text}")
 
@@ -159,7 +159,7 @@ def check_if_exists(
 
 if __name__ == "__main__":
     args = parse_args()
-    disabled_tests_json = json.loads(requests.get(DISABLED_TESTS_JSON).text)
+    disabled_tests_json = json.loads(requests.get(DISABLED_TESTS_JSON, timeout=30).text)
 
     all_logs = []
     jobs = query_db(LOGS_QUERY, {})

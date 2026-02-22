@@ -32,7 +32,7 @@ def get_job_name(job_id: int) -> str:
             requests.get(
                 f"https://api.github.com/repos/pytorch/pytorch/actions/jobs/{job_id}",
                 headers=_get_request_headers(),
-            ).json()["name"],
+, timeout=30).json()["name"],
         )
     except Exception as e:
         print(f"Failed to get job name for job id {job_id}: {e}")

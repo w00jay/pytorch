@@ -114,7 +114,7 @@ def load_derivatives(
     key = (derivatives_yaml_path, native_yaml_path)
     if key not in _GLOBAL_LOAD_DERIVATIVE_CACHE:
         with open(derivatives_yaml_path) as f:
-            definitions = yaml.load(f, Loader=YamlLoader)
+            definitions = yaml.safe_load(f, Loader=YamlLoader)
 
         funcs = parse_native_yaml(native_yaml_path, tags_yaml_path).native_functions
         # From the parsed native functions, separate out the (generated) view_copy functions,

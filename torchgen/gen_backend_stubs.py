@@ -54,7 +54,7 @@ def parse_backend_yaml(
     }
 
     with open(backend_yaml_path) as f:
-        yaml_values = yaml.load(f, Loader=YamlLoader)
+        yaml_values = yaml.safe_load(f, Loader=YamlLoader)
     if not isinstance(yaml_values, dict):
         raise AssertionError(
             f"Expected yaml_values to be a dict, got {type(yaml_values)}"

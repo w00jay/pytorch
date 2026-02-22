@@ -261,7 +261,7 @@ S390X_BINARY_BUILD_WORKFLOWS = [
 
 
 def main() -> None:
-    jinja_env = jinja2.Environment(
+    jinja_env = jinja2.Environment(autoescape=True, 
         variable_start_string="!{{",
         loader=jinja2.FileSystemLoader(str(GITHUB_DIR.joinpath("templates"))),
         undefined=jinja2.StrictUndefined,

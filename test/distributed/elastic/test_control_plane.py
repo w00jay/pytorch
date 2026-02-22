@@ -168,7 +168,7 @@ class WorkerServerTest(TestCase):
         from torch._C._distributed_c10d import _WorkerServer
 
         server = _WorkerServer("", 1234)
-        out = requests.get("http://localhost:1234/handler/")
+        out = requests.get("http://localhost:1234/handler/", timeout=30)
         self.assertEqual(out.status_code, 200)
 
         server.shutdown()

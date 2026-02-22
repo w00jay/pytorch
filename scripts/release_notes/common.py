@@ -215,7 +215,7 @@ def run_query(query):
         "https://api.github.com/graphql",  # @lint-ignore
         json={"query": query},
         headers=headers,
-    )
+, timeout=30)
     if request.status_code == 200:
         return request.json()
     else:

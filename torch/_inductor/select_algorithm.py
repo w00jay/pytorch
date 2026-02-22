@@ -1614,7 +1614,7 @@ def _jinja2_env():
     try:
         import jinja2
 
-        return jinja2.Environment(
+        return jinja2.Environment(autoescape=True, 
             undefined=jinja2.StrictUndefined,
         )
     except ImportError:
