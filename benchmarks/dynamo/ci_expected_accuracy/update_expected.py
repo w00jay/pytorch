@@ -98,7 +98,7 @@ def query_job_sha(repo, sha):
         data=json.dumps(params),
         headers={"Content-Type": "application/json"},
         auth=(KEY_ID, KEY_SECRET),
-    )
+, timeout=30)
     return r.json()["data"]
 
 

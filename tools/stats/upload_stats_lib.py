@@ -47,12 +47,12 @@ def _get_artifact_urls(prefix: str, workflow_run_id: int) -> dict[Path, str]:
     response = requests.get(
         f"{PYTORCH_REPO}/actions/runs/{workflow_run_id}/artifacts?per_page=100",
         headers=_get_request_headers(),
-    )
+, timeout=30)
     artifacts = response.json()["artifacts"]
     while "next" in response.links:
         response = requests.get(
             response.links["next"]["url"], headers=_get_request_headers()
-        )
+, timeout=30)
         artifacts.extend(response.json()["artifacts"])
 
     artifact_urls = {}
@@ -84,7 +84,7 @@ def _download_artifact(
 
     print(f"Downloading {artifact_name}")
 
-    response = requests.get(artifact_url, headers=_get_request_headers())
+    response = requests.get(artifact_url, headers=_get_request_headers(), timeout=30)
     with open(artifact_name, "wb") as f:
         f.write(response.content)
     return artifact_name
@@ -297,7 +297,7 @@ def get_job_name(
             response = requests.get(
                 f"{PYTORCH_REPO}/actions/jobs/{id}",
                 headers=_get_request_headers(),
-            )
+, timeout=30)
             if response.status_code != 200:
                 return None
             return cast(str, response.json()["name"])
@@ -313,7 +313,7 @@ def get_job_name(
                         f"{PYTORCH_REPO}/actions/runs/{workflow_id}/attempts/{workflow_run_attempt}/jobs",
                         headers=_get_request_headers(),
                         params={"page": page, "per_page": 100},
-                    )
+, timeout=30)
                     if response.status_code != 200:
                         return jobs
                     for job in response.json()["jobs"]:

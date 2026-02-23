@@ -79,7 +79,7 @@ def fetch_thread_pool(urls: list[str]) -> Iterable[Response]:
     max_workers = 20
 
     def get(url: str) -> Response:
-        resp = requests.post(url)
+        resp = requests.post(url, timeout=30)
         return Response(resp.status_code, resp.text)
 
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
@@ -352,7 +352,7 @@ class FrontendServer:
             all_templates.update(handler.templates())
 
         loader = DictLoader(all_templates)
-        self._jinja_env = Environment(loader=loader, enable_async=True)
+        self._jinja_env = Environment(autoescape=True, loader=loader, enable_async=True)
         self._jinja_env.globals.update(
             zip=zip,
             format_json=format_json,

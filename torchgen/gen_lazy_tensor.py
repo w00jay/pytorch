@@ -100,7 +100,7 @@ def parse_native_functions_keys(
     grouped_native_functions: Sequence[NativeFunction | NativeFunctionsGroup],
 ) -> tuple[list[OperatorName], list[Any], list[OperatorName]]:
     with open(backend_yaml_path) as f:
-        yaml_values = yaml.load(f, Loader=YamlLoader)
+        yaml_values = yaml.safe_load(f, Loader=YamlLoader)
     if not isinstance(yaml_values, dict):
         raise AssertionError(f"Expected dict from YAML, got {type(yaml_values)}")
 

@@ -1885,7 +1885,7 @@ if __name__ == "__main__":
     COMPARE_XLA = os.getenv('PYTORCH_COMPARE_XLA', None)
     if COMPARE_XLA is not None:
         with open(COMPARE_XLA) as f:
-            d = yaml.load(f, Loader=YamlLoader)
+            d = yaml.safe_load(f, Loader=YamlLoader)
             ops = d.get("full_codegen", []) + d.get("supported", []) + d.get("autograd", [])
             for op_str in ops:
                 print_op_str_if_not_supported(op_str)

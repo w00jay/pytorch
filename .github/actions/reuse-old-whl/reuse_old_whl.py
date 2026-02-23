@@ -63,7 +63,7 @@ def query_github_api(url: str) -> Any:
         "Accept": "application/vnd.github.v3+json",
         "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
     }
-    response = requests.get(url, headers=headers)
+    response = requests.get(url, headers=headers, timeout=30)
     return response.json()
 
 
@@ -197,7 +197,7 @@ def find_old_whl(workflow_id: str, build_environment: str, sha: str) -> bool:
             print(f"Checking for old whl at {url}")
             response = requests.get(
                 url,
-            )
+, timeout=30)
             if response.status_code == 200:
                 with open("artifacts.zip", "wb") as f:
                     f.write(response.content)

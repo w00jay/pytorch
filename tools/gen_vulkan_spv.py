@@ -314,7 +314,7 @@ class SPVGenerator:
 
     def parseTemplateYaml(self, yaml_file: str) -> None:
         with open(yaml_file) as f:
-            contents = yaml.load(f, Loader=UniqueKeyLoader)
+            contents = yaml.safe_load(f, Loader=UniqueKeyLoader)
             for template_name, params_dict in contents.items():
                 if template_name in self.shader_template_params:
                     raise KeyError(f"{template_name} params file is defined twice")

@@ -601,7 +601,7 @@ def load_deprecated_signatures(
     results: list[PythonSignatureNativeFunctionPair] = []
 
     with open(deprecated_yaml_path) as f:
-        deprecated_defs = yaml.load(f, Loader=YamlLoader)
+        deprecated_defs = yaml.safe_load(f, Loader=YamlLoader)
 
     for deprecated in deprecated_defs:
         schema = FunctionSchema.parse(deprecated["name"])

@@ -143,7 +143,7 @@ def trigger_upload_test_stats_intermediate_workflow() -> None:
                 "workflow_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
             },
         },
-    )
+, timeout=30)
     print(x.text)
 
 

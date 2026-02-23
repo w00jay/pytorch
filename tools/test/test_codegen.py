@@ -404,7 +404,7 @@ class TestNativeFunctionGeneratrion(unittest.TestCase):
     CompositeExplicitAutograd: op
   autogen: op.out
         """
-        es = yaml.load(yaml_entry, Loader=LineLoader)
+        es = yaml.safe_load(yaml_entry, Loader=LineLoader)
         self.one_return_func, m = NativeFunction.from_yaml(
             es[0], loc=Location(__file__, 1), valid_tags=set()
         )
@@ -486,7 +486,7 @@ class TestStaticDispatchGeneratrion(unittest.TestCase):
   dispatch:
     CompositeExplicitAutograd: op
         """
-        es = yaml.load(yaml_entry, Loader=LineLoader)
+        es = yaml.safe_load(yaml_entry, Loader=LineLoader)
         self.one_return_func, m = NativeFunction.from_yaml(
             es[0], loc=Location(__file__, 1), valid_tags=set()
         )

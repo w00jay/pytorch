@@ -65,7 +65,7 @@ class ScribeUploader:
                     ]
                 ),
             },
-        )
+, timeout=30)
         print(r.text)
         r.raise_for_status()
 

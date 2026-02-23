@@ -107,19 +107,19 @@ def git_api(
             f"https://api.github.com{url}",
             data=json.dumps(params),
             headers=headers,
-        ).json()
+, timeout=30).json()
     elif type == "patch":
         return requests.patch(
             f"https://api.github.com{url}",
             data=json.dumps(params),
             headers=headers,
-        ).json()
+, timeout=30).json()
     else:
         return requests.get(
             f"https://api.github.com{url}",
             params=params,
             headers=headers,
-        ).json()
+, timeout=30).json()
 
 
 def make_pr(source_repo: str, params: dict[str, Any]) -> int:
